@@ -1,0 +1,104 @@
+! Title: 广告拦截白名单（防误杀，最高优先级）
+! Generated: 2026-12-18
+! 说明: 与「黑名单.txt」配套使用，二者共同构成完整拦截方案。
+!       在 AdGuard Home 中分别作为过滤列表添加即可；
+!       白名单规则（@@ 开头 + $important）优先于任何拦截规则。
+! 结构:
+!   1. 自定义白名单（按软件/来源注释分割，可识别来源，置于最上方）;
+!   2. 注意: 本文件已剔除 anti-AD 自带白名单（109 条）。若同时订阅 anti-AD 主列表，
+!      其自带白名单自动生效；若仅使用本仓库两文件，原被 anti-AD 放行的域名
+!      可能被黑名单拦截，如有误杀请自行补充放行规则。
+! ============================================================
+! 【第一部分】自定义白名单（可识别来源，按软件/来源注释分割）——内网实际在用的域名
+! ============================================================
+
+! ======== 来源：小米（MIUI 系统 / 小爱 / 小米云 / 推送）========
+! -- MIUI 安全组件（安全检查/风控）--
+! [核查标注] adv.sec.miui.com 被 anti-AD 主列表列为广告域名（adv=advertisement），
+!            属小米广告/推荐服务；如确认不影响系统功能，建议删除本行以恢复拦截。
+@@||adv.sec.miui.com^$important
+@@||api.miui.security.xiaomi.com^$important
+@@||api.sec.miui.com^$important
+@@||data.sec.miui.com^$important
+@@||port.sec.miui.com^$important
+@@||flash.sec.miui.com^$important
+! -- MIUI 浏览器 --
+@@||api-ipv4.browser.miui.com^$important
+@@||api.browser.miui.com^$important
+@@||hot.browser.miui.com^$important
+@@||r.browser.miui.com^$important
+! -- MIUI 系统遥测/性能上报（实测拦截会导致相关应用打不开，已还原放行）--
+@@||apm-rum.inf.miui.com^$important
+@@||mcc.inf.miui.com^$important
+@@||metok.sys.miui.com^$important
+@@||tracking.miui.com^$important
+! -- 小爱 / 崩溃日志上报（同上，遥测类）--
+@@||tracker.xiaomixiaoai.com^$important
+@@||sentry.d.xiaomi.net^$important
+! -- 小米云 / IoT / 推送 --
+@@||a0.app.xiaomi.com^$important
+! [核查标注] api.ad.xiaomi.com 为小米广告平台 API（域名含 ad），放行即允许小米广告加载；
+!            如不需要 MIUI 广告，建议删除本行以恢复拦截。
+@@||api.ad.xiaomi.com^$important
+@@||api.device.xiaomi.net^$important
+@@||api.xmpush.xiaomi.com^$important
+@@||idm.iot.mi.com^$important
+@@||cdn.exp.xiaomi.com^$important
+@@||resolver.mi.xiaomi.com^$important
+@@||findapi.micloud.xiaomi.net^$important
+@@||api.g.micloud.xiaomi.net^$important
+
+! ======== 来源：腾讯（微信）========
+! -- 微信连接调度（HTTPDNS；实测拦截后微信无法连接，已还原放行）--
+@@||dns.weixin.qq.com.cn^$important
+! -- 微信图片资源 / 登录加速 --
+@@||wximg.wxs.qq.com^$important
+@@||apd-pcdnwxlogin.teg.tencent-cloud.net^$important
+
+! ======== 来源：阿里 ========
+! -- 支付宝网络调度（HTTPDNS/AMDC）--
+@@||amdc.alipay.com^$important
+! -- 淘宝安全网关（风控/反爬，拦截会导致淘宝系功能异常）--
+@@||acs.m.taobao.com^$important
+
+! ======== 来源：哔哩哔哩（B 站）========
+! -- HTTPDNS 解析调度 --
+@@||httpdns.bilivideo.com^$important
+
+! ======== 来源：东方财富 ========
+! -- App 配置接口（拦截会导致功能异常）--
+@@||mobappconfig.securities.eastmoney.com^$important
+! [核查标注] 以下两域名均被 anti-AD 主列表列为广告/画像服务：
+!            huaxiang = 用户画像（广告定向），emdcadvertise = 广告投放（名称即 advertise）。
+!            放行即允许东方财富广告与画像上报；如可接受，建议删除这两行。
+@@||huaxiang.eastmoney.com^$important
+@@||emdcadvertise.eastmoney.com^$important
+
+! ======== 来源：美团 ========
+! -- 数据上报（实测拦截会导致美团打不开，已还原放行）--
+@@||dreport.meituan.net^$important
+
+! ======== 来源：字节跳动 - Coze（扣子）========
+@@||www.coze.cn^$important
+
+! ======== 来源：米哈游 ========
+@@||act-test.mihoyo.com^$important
+
+! ======== 来源：字节跳动系（确认在用的具体子域；整域拦截见下，以下例外必须放行）========
+! -- 阅读服务（snssdk 系）--
+@@||reading.snssdk.com^$important
+! -- zijieapi 监控上报（实测拦截会导致相关应用打不开，已还原放行）--
+@@||mon.zijieapi.com^$important
+! -- 直播/拉流 CDN（pstatp 系）--
+@@||pull-f*-hs.pstatp.com^$important
+@@||pull-flv-f*-hs.pstatp.com^$important
+! -- 图片 CDN 签名 / 抖音源站 CDN --
+@@||p*-ai-creator-sign.byteimg.com^$important
+@@||lf-dy-sourcecdn-tos.bytegecko.com^$important
+! -- 用户中心 web（yhgfb；归属待考，来自补充规则）--
+@@||lf-ucenter-web.yhgfb-cn-static.com^$important
+
+! ======== 来源：个推（gepush）========
+! -- 推送服务 --
+@@||ido.gepush.com^$important
+
