@@ -1,6 +1,6 @@
 ! Title: 广告拦截黑名单
 ! Generated: 2026-12-18
-! 说明: 与「白名单.txt」配套使用，二者共同构成完整拦截方案。
+! 说明: 与「white-up.txt」配套使用，二者共同构成完整拦截方案。
 !       在 AdGuard Home 中分别作为过滤列表添加即可。
 ! 结构:
 !   1. 自定义拦截规则（按软件/来源注释分割，可识别来源，置于最上方）;
@@ -13,7 +13,7 @@
 ! 注: 原「追踪/遥测」8 域名（tracking.miui.com、tracker.xiaomixiaoai.com、
 !     apm-rum.inf.miui.com、r.browser.miui.com、sentry.d.xiaomi.net、
 !     dreport.meituan.net、mon.zijieapi.com、dns.weixin.qq.com.cn）
-!     经实测拦截后会导致相关应用打不开，已全部还原至配套的「白名单.txt」放行，不再拦截。
+!     经实测拦截后会导致相关应用打不开，已全部还原至配套的「white-up.txt」放行，不再拦截。
 
 ! ======== 来源：字节跳动系（头条 / 抖音 / 番茄小说等 App 的 SDK 与上报）========
 ! -- snssdk：字节系 App 通用 SDK 域名 --
