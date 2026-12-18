@@ -15,6 +15,12 @@
 !     dreport.meituan.net、mon.zijieapi.com、dns.weixin.qq.com.cn）
 !     经实测拦截后会导致相关应用打不开，已全部还原至配套的「white-up.txt」放行，不再拦截。
 
+! ======== 来源：小米 / 东方财富（广告域名，原白名单已移除，恢复拦截）========
+||adv.sec.miui.com^$important
+||api.ad.xiaomi.com^$important
+||huaxiang.eastmoney.com^$important
+||emdcadvertise.eastmoney.com^$important
+
 ! ======== 来源：字节跳动系（头条 / 抖音 / 番茄小说等 App 的 SDK 与上报）========
 ! -- snssdk：字节系 App 通用 SDK 域名 --
 ||*.snssdk.com^$important

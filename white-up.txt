@@ -14,9 +14,6 @@
 
 ! ======== 来源：小米（MIUI 系统 / 小爱 / 小米云 / 推送）========
 ! -- MIUI 安全组件（安全检查/风控）--
-! [核查标注] adv.sec.miui.com 被 anti-AD 主列表列为广告域名（adv=advertisement），
-!            属小米广告/推荐服务；如确认不影响系统功能，建议删除本行以恢复拦截。
-@@||adv.sec.miui.com^$important
 @@||api.miui.security.xiaomi.com^$important
 @@||api.sec.miui.com^$important
 @@||data.sec.miui.com^$important
@@ -37,9 +34,6 @@
 @@||sentry.d.xiaomi.net^$important
 ! -- 小米云 / IoT / 推送 --
 @@||a0.app.xiaomi.com^$important
-! [核查标注] api.ad.xiaomi.com 为小米广告平台 API（域名含 ad），放行即允许小米广告加载；
-!            如不需要 MIUI 广告，建议删除本行以恢复拦截。
-@@||api.ad.xiaomi.com^$important
 @@||api.device.xiaomi.net^$important
 @@||api.xmpush.xiaomi.com^$important
 @@||idm.iot.mi.com^$important
@@ -68,11 +62,6 @@
 ! ======== 来源：东方财富 ========
 ! -- App 配置接口（拦截会导致功能异常）--
 @@||mobappconfig.securities.eastmoney.com^$important
-! [核查标注] 以下两域名均被 anti-AD 主列表列为广告/画像服务：
-!            huaxiang = 用户画像（广告定向），emdcadvertise = 广告投放（名称即 advertise）。
-!            放行即允许东方财富广告与画像上报；如可接受，建议删除这两行。
-@@||huaxiang.eastmoney.com^$important
-@@||emdcadvertise.eastmoney.com^$important
 
 ! ======== 来源：美团 ========
 ! -- 数据上报（实测拦截会导致美团打不开，已还原放行）--
