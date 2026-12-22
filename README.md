@@ -21,12 +21,26 @@
 
 ## 订阅方法（AdGuard / AdGuard Home）
 
-在「过滤器 → 添加过滤列表（订阅）」中分别添加：
+在「过滤器 → 添加过滤列表（订阅）」中分别添加。每条提供官方链接与加速镜像，
+**优先使用加速镜像**；若镜像更新不及时（jsdelivr 缓存约 12 小时），可换回官方链接：
 
-- 黑名单：`https://raw.githubusercontent.com/JiuChenTian/adblock-rules/main/black-up.txt`
-- 白名单：`https://raw.githubusercontent.com/JiuChenTian/adblock-rules/main/white-up.txt`
+**黑名单（black-up.txt）**
 
-（文件名为中文，上述链接已做 URL 编码，可直接粘贴订阅。）
+- 官方：`https://raw.githubusercontent.com/JiuChenTian/adblock-rules/main/black-up.txt`
+- 加速（jsDelivr，推荐）：`https://cdn.jsdelivr.net/gh/JiuChenTian/adblock-rules@main/black-up.txt`
+- 加速（Fastly 节点）：`https://fastly.jsdelivr.net/gh/JiuChenTian/adblock-rules@main/black-up.txt`
+- 加速（Cloudflare 节点）：`https://testingcf.jsdelivr.net/gh/JiuChenTian/adblock-rules@main/black-up.txt`
+- 加速（ghproxy）：`https://ghproxy.net/https://raw.githubusercontent.com/JiuChenTian/adblock-rules/main/black-up.txt`
+
+**白名单（white-up.txt）**
+
+- 官方：`https://raw.githubusercontent.com/JiuChenTian/adblock-rules/main/white-up.txt`
+- 加速（jsDelivr，推荐）：`https://cdn.jsdelivr.net/gh/JiuChenTian/adblock-rules@main/white-up.txt`
+- 加速（Fastly 节点）：`https://fastly.jsdelivr.net/gh/JiuChenTian/adblock-rules@main/white-up.txt`
+- 加速（Cloudflare 节点）：`https://testingcf.jsdelivr.net/gh/JiuChenTian/adblock-rules@main/white-up.txt`
+- 加速（ghproxy）：`https://ghproxy.net/https://raw.githubusercontent.com/JiuChenTian/adblock-rules/main/white-up.txt`
+
+以上链接均已实测可用（HTTP 200，内容与官方一致）。
 
 ## 说明
 
