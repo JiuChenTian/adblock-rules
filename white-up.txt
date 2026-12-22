@@ -92,3 +92,11 @@
 ! -- 推送服务 --
 @@||ido.gepush.com^$important
 
+! ======== 来源：Google / 第三方组件（原黑名单备注中的临时放行建议，现正式放行）========
+! -- Google Fonts（拦截会导致部分网站字体/图标异常）--
+@@||fonts.gstatic.com^$important
+! -- Intercom 客服组件（anti-AD 主列表原本放行其 widget）--
+@@||widget.intercom.io^$important
+! -- YouTube 缩略图显示 --
+@@||i.ytimg.com^$important
+

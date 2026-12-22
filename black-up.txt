@@ -416645,11 +416645,7 @@
 ||xtracker.logimeter.com^
 
 ! ============================================================
-! 【备注】如出现新的误杀，按需取消注释或新增白名单
+! 【备注】如出现新的误杀，请在配套的 white-up.txt 中按分组格式新增放行规则
 ! ============================================================
-! 若某些网站因拦截 *.gstatic.com 导致字体/图标异常，可临时放行：
-! @@||fonts.gstatic.com^$important
-! 若需要恢复 Intercom 客服组件（anti-AD 主列表原本放行其 widget）：
-! @@||widget.intercom.io^$important
-! 若 YouTube 缩略图需要显示，可放行：
-! @@||i.ytimg.com^$important
+! 原此处的三条临时放行建议（fonts.gstatic.com / widget.intercom.io / i.ytimg.com）
+! 已正式移入 white-up.txt 生效，不再拦截。
