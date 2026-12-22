@@ -22,10 +22,7 @@ import datetime
 REPO_DIR = os.path.dirname(os.path.abspath(__file__))
 BLACK_FILE = os.path.join(REPO_DIR, "black-up.txt")
 
-# 上游规则源（AdBlock DNS 的全部 16 个上游源）。
-# 顺序即优先级：超出规则数上限时从合并列表尾部截断，
-# 因此体量最大、优先级最低的两个源（用户实测后指定剔除：StevenBlack、DNS-Blocklists）
-# 固定在列表末尾，超限时它们最先被截掉，其余源完整保留。
+# 上游规则源（AdBlock DNS 的全部 16 个上游源，全部同步，不做数量截断）。
 UPSTREAMS = [
     ("AdGuard Base filter",        "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_2_Base/filter.txt"),
     ("AdGuard Chinese filter",     "https://raw.githubusercontent.com/AdguardTeam/FiltersRegistry/master/filters/filter_224_Chinese/filter.txt"),
@@ -41,14 +38,9 @@ UPSTREAMS = [
     ("AWAvenue Ads Rule",          "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt"),
     ("OISD Basic",                 "https://abp.oisd.nl/basic/"),
     ("Pollock hosts",              "https://someonewhocares.org/hosts/hosts"),
-    # ↓ 最低优先级（超限时最先截断）↓
     ("DNS-Blocklists PRO mini",    "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.mini.txt"),
     ("StevenBlack hosts",          "https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts"),
 ]
-
-# AdGuard 实测可加载的规则总数上限（域名规则 + 正则规则合计）。
-# 超出部分在同步时从合并列表尾部截断。
-MAX_TOTAL_RULES = 272510
 
 # anti-AD 订阅格式标准（https://anti-ad.net/adguard.txt 实测）：
 #   全部规则均为纯 ||domain^ 形式，域名仅含 [A-Za-z0-9.*-]（含少量 * 通配），
@@ -157,13 +149,6 @@ def main():
 
     print(f"existing rules in parts 1-2: {len(existing_keys)}")
 
-    # 统计第一、二部分的正则/域名规则行数（用于总规则数上限计算；
-    # 注意按实际行数而非唯一域名数，因少数域名存在 $important + 普通 两行并存）
-    head_regex = sum(1 for l in head_lines if l.startswith("/"))
-    head_domain_lines = sum(1 for l in head_lines if l.startswith("||"))
-    part3_budget = MAX_TOTAL_RULES - head_domain_lines - head_regex
-    print(f"part3 budget (max total {MAX_TOTAL_RULES}): {part3_budget}")
-
     # 2. 拉取全部上游并提取规则
     all_new = []
     seen = set(existing_keys)
@@ -187,23 +172,6 @@ def main():
         stats.append((name, added, "OK"))
         print(f"  {name}: +{added} new rules")
 
-    # 2.5 规则数上限保护：超出预算时从列表尾部截断（尾部为低优先级源）
-    if len(all_new) > part3_budget:
-        dropped = len(all_new) - part3_budget
-        print(f"WARN: over budget by {dropped} rules, trimming from tail")
-        # 报告被截断/完全丢弃的源
-        cum = 0
-        for name, added, st in stats:
-            if st != "OK":
-                continue
-            if cum >= part3_budget:
-                print(f"  [cap] source fully dropped : {name} ({added} rules)")
-            elif cum + added > part3_budget:
-                print(f"  [cap] source partially kept  : {name} "
-                      f"({part3_budget - cum}/{added} rules)")
-            cum += added
-        all_new = all_new[:part3_budget]
-
     # 3. 构造新的第三部分
     section = []
     section.append("! ============================================================")
@@ -211,8 +179,7 @@ def main():
     section.append(f"!   同步时间: {now}")
     section.append("!   说明: 按 anti-AD 订阅格式标准过滤，仅保留纯 ||domain^ 域名规则；")
     section.append("!         白名单、正则、带选项、IP 地址、非法字符域名均已排除；")
-    section.append("!         与第一、二部分除重。")
-    section.append(f"!         总规则数已控制在实测上限 {MAX_TOTAL_RULES} 条以内。")
+    section.append("!         与第一、二部分除重。规则数量以格式过滤与除重后的实际结果为准。")
     section.append("!   上游源列表见 README.md「来源声明」。")
     section.append("! ============================================================")
     # 按源分组注释（可选：这里简单平铺，如需分组可进一步改造）
@@ -226,12 +193,12 @@ def main():
     with io.open(BLACK_FILE, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(out))
 
-    total = head_domain_lines + head_regex + len(all_new)
+    total_domain = sum(1 for l in out if l.startswith("||"))
+    total_regex = sum(1 for l in out if l.startswith("/"))
     print(f"--- summary ---")
     print(f"format-rejected (not anti-AD format): {FORMAT_REJECTED}")
     print(f"new rules added : {len(all_new)}")
-    print(f"total rules (domain+regex): {total} / cap {MAX_TOTAL_RULES}")
-    assert total <= MAX_TOTAL_RULES, "rule cap exceeded!"
+    print(f"total rules (domain+regex): {total_domain + total_regex}")
     print(f"white-up.txt untouched: True")
     print("=== sync done ===")
 

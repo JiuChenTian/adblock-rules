@@ -14,7 +14,7 @@
 仓库内置 GitHub Actions 工作流 [`.github/workflows/sync-upstream.yml`](.github/workflows/sync-upstream.yml)：
 
 - **频率**：每 24 小时自动运行一次（也可在 Actions 页面手动触发）；
-- **做什么**：拉取下方 16 个上游源的黑名单 → **按 anti-AD 订阅格式标准过滤**（见下）→ 与现有规则除重 → 控制总规则数上限 → 仅重写 `black-up.txt` 的第③部分；
+- **做什么**：拉取下方 16 个上游源的黑名单 → **按 anti-AD 订阅格式标准过滤**（见下）→ 与现有规则除重 → 仅重写 `black-up.txt` 的第③部分；规则数量以过滤除重后的实际结果为准，不做数量截断；
 - **不做什么**：**绝不修改** `white-up.txt`、第①部分自定义规则、第②部分 anti-AD 主体规则；不同步任何白名单（`@@` 规则）。
 
 ### 规则格式标准（以 anti-AD 订阅为准）
@@ -23,10 +23,6 @@
 
 - ✅ 保留：`||domain^`（域名仅含 `A-Za-z0-9.*-`，与 anti-AD 一致，含少量 `*` 通配）；
 - ❌ 排除：白名单（`@@`）、正则规则（`/.../`）、带选项规则（`$xxx`，统一剥离选项转为纯域名形式）、**IP 地址域名**、**下划线域名**及其他非法字符域名。
-
-### 规则数上限（272,510 条）
-
-经实测，AdGuard 只能完整加载 **272,510 条**规则。同步脚本会控制总规则数（域名 + 正则）不超过该上限；超限时按源优先级从尾部截断——**DNS-Blocklists PRO mini 与 StevenBlack hosts 体量最大且重复度高，固定为最低优先级，超限时最先被截掉**，其余源完整保留。
 
 ### 上游源列表（第③部分数据来源）
 
@@ -46,12 +42,12 @@
 | 10 | xinggsf mv | filter | [link](https://raw.githubusercontent.com/xinggsf/Adblock-Plus-Rule/master/mv.txt) |
 | 11 | jiekouAD | filter | [link](https://raw.githubusercontent.com/damengzhu/banad/main/jiekouAD.txt) |
 | 12 | AWAvenue Ads Rule | dns | [link](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) |
-| 13 | DNS-Blocklists PRO mini ⚠️低优先级 | dns | [link](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.mini.txt) |
+| 13 | DNS-Blocklists PRO mini | dns | [link](https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.mini.txt) |
 | 14 | OISD Basic | dns | [link](https://abp.oisd.nl/basic/) |
-| 15 | StevenBlack hosts ⚠️低优先级 | host | [link](https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts) |
+| 15 | StevenBlack hosts | host | [link](https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts) |
 | 16 | Pollock hosts | host | [link](https://someonewhocares.org/hosts/hosts) |
 
-> 注：第 15、16 项为 hosts 格式，同步时自动转换为 `\|\|domain^` 域名规则；所有源的白名单（`@@`）、正则规则（`/.../`）、带选项规则均按 anti-AD 格式标准被过滤或转换。标 ⚠️ 的两源因超出规则数上限，当前版本中已被截断（见上节）。
+> 注：第 15、16 项为 hosts 格式，同步时自动转换为 `\|\|domain^` 域名规则；所有源的白名单（`@@`）、正则规则（`/.../`）、带选项规则均按 anti-AD 格式标准被过滤或转换。
 
 ## 来源声明
 
