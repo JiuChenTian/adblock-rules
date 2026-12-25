@@ -1,18 +1,3 @@
-! Title: 广告拦截白名单（防误杀，最高优先级）
-! Generated: 2026-12-18
-! 说明: 与「black-up.txt」配套使用，二者共同构成完整拦截方案。
-!       在 AdGuard Home 中分别作为过滤列表添加即可；
-!       白名单规则（@@ 开头 + $important）优先于任何拦截规则。
-! 结构:
-!   1. 自定义白名单（按软件/来源注释分割，可识别来源，置于最上方）;
-!   2. 注意: 本文件仅含自定义白名单，不包含 anti-AD 自带白名单（109 条），
-!      也不包含 AdBlock DNS 合并规则的白名单（197 条）。若同时订阅 anti-AD
-!      主列表或 AdBlock DNS 源列表，其自带白名单自动生效；若仅使用本仓库
-!      两文件，原被上述来源放行的域名可能被黑名单拦截，如有误杀请自行补充。
-! ============================================================
-! 【第一部分】自定义白名单（可识别来源，按软件/来源注释分割）——内网实际在用的域名
-! ============================================================
-
 ! ======== 来源：小米（MIUI 系统 / 小爱 / 小米云 / 推送）========
 ! -- MIUI 安全组件（安全检查/风控）--
 @@||api.miui.security.xiaomi.com^$important
@@ -42,38 +27,32 @@
 @@||resolver.mi.xiaomi.com^$important
 @@||findapi.micloud.xiaomi.net^$important
 @@||api.g.micloud.xiaomi.net^$important
-
+! --小米主题商店--
+@@||thm.market.xiaomi.com^$important
 ! ======== 来源：腾讯（微信）========
 ! -- 微信连接调度（HTTPDNS；实测拦截后微信无法连接，已还原放行）--
 @@||dns.weixin.qq.com.cn^$important
 ! -- 微信图片资源 / 登录加速 --
 @@||wximg.wxs.qq.com^$important
 @@||apd-pcdnwxlogin.teg.tencent-cloud.net^$important
-
 ! ======== 来源：阿里 ========
 ! -- 支付宝网络调度（HTTPDNS/AMDC）--
 @@||amdc.alipay.com^$important
 ! -- 淘宝安全网关（风控/反爬，拦截会导致淘宝系功能异常）--
 @@||acs.m.taobao.com^$important
-
 ! ======== 来源：哔哩哔哩（B 站）========
 ! -- HTTPDNS 解析调度 --
 @@||httpdns.bilivideo.com^$important
-
 ! ======== 来源：东方财富 ========
 ! -- App 配置接口（拦截会导致功能异常）--
 @@||mobappconfig.securities.eastmoney.com^$important
-
 ! ======== 来源：美团 ========
 ! -- 数据上报（实测拦截会导致美团打不开，已还原放行）--
 @@||dreport.meituan.net^$important
-
 ! ======== 来源：字节跳动 - Coze（扣子）========
 @@||www.coze.cn^$important
-
 ! ======== 来源：米哈游 ========
 @@||act-test.mihoyo.com^$important
-
 ! ======== 来源：字节跳动系（确认在用的具体子域；整域拦截见下，以下例外必须放行）========
 ! -- 阅读服务（snssdk 系）--
 @@||reading.snssdk.com^$important
@@ -87,16 +66,12 @@
 @@||lf-dy-sourcecdn-tos.bytegecko.com^$important
 ! -- 用户中心 web（yhgfb；归属待考，来自补充规则）--
 @@||lf-ucenter-web.yhgfb-cn-static.com^$important
-
 ! ======== 来源：个推（gepush）========
 ! -- 推送服务 --
 @@||ido.gepush.com^$important
-
-! ======== 来源：Google / 第三方组件（原黑名单备注中的临时放行建议，现正式放行）========
-! -- Google Fonts（拦截会导致部分网站字体/图标异常）--
+! 若某些网站因拦截 *.gstatic.com 导致字体/图标异常，可临时放行：
 @@||fonts.gstatic.com^$important
-! -- Intercom 客服组件（anti-AD 主列表原本放行其 widget）--
+! 若需要恢复 Intercom 客服组件（anti-AD 主列表原本放行其 widget）：
 @@||widget.intercom.io^$important
-! -- YouTube 缩略图显示 --
+! 若 YouTube 缩略图需要显示，可放行：
 @@||i.ytimg.com^$important
-
